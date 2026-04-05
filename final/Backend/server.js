@@ -10,25 +10,10 @@ const simulateRoutes = require('./routes/simulate');
 const app = express();
 const PORT = process.env.PORT || 4000;
 
-// ✅ Allowed origins (for Netlify + local dev)
-const allowedOrigins = ["http://localhost:5173"];
-
-if (process.env.FRONTEND_URL) {
-  allowedOrigins.push(process.env.FRONTEND_URL);
-}
-
-// ✅ CORS configuration
+// ✅ SIMPLE & RELIABLE CORS (FIXED)
 app.use(cors({
-  origin: function (origin, callback) {
-    // allow requests with no origin (like Postman or curl)
-    if (!origin || allowedOrigins.includes(origin)) {
-      callback(null, true);
-    } else {
-      callback(new Error("CORS not allowed"));
-    }
-  },
+  origin: '*',
   methods: ['GET', 'POST'],
-  credentials: true
 }));
 
 // ✅ Middleware
